@@ -1,0 +1,349 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ───────────────────────────────────────────────────────────────
+   THEME TOKENS
+   Every semantic color is a space-separated RGB triplet so Tailwind's
+   alpha modifiers keep working. `:root` is the light theme; the dark
+   "command center" theme overrides under [data-theme="dark"].
+   ─────────────────────────────────────────────────────────────── */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --c-canvas: 244 243 241; /* #F4F3F1 */
+  --c-surface: 255 255 255;
+  --c-surface-2: 240 238 235;
+  --c-line: 230 227 222;
+
+  --c-ink: 11 11 12; /* primary text */
+  --c-coffee: 51 51 51; /* secondary text */
+  --c-mocha: 107 107 107; /* muted */
+  --c-clay: 167 167 167; /* faint */
+
+  --c-inverse: 11 11 12; /* high-contrast button bg */
+  --c-on-inverse: 255 255 255;
+  --c-night: 10 10 10; /* always-dark contrast card */
+
+  --c-pulse: 232 80 2; /* #E85002 */
+  --c-sun: 241 96 1;
+  --c-sun-soft: 249 203 174;
+  --c-coral: 193 8 1;
+  --c-leaf: 47 158 90;
+
+  --canvas-glow:
+    radial-gradient(1100px 560px at 92% -10%, rgba(232, 80, 2, 0.08), transparent 60%),
+    radial-gradient(900px 520px at -8% 4%, rgba(193, 8, 1, 0.05), transparent 58%);
+
+  --sh-card: 0 1px 2px rgba(60, 45, 30, 0.04), 0 10px 30px rgba(60, 45, 30, 0.07);
+  --sh-soft: 0 1px 2px rgba(60, 45, 30, 0.04), 0 3px 12px rgba(60, 45, 30, 0.05);
+  --sh-lift: 0 4px 8px rgba(60, 45, 30, 0.06), 0 22px 48px rgba(60, 45, 30, 0.13);
+  --sh-rail: 0 8px 28px rgba(60, 45, 30, 0.1);
+  --ring: 232 80 2;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --c-canvas: 9 9 12; /* #09090C deep command-center black */
+  --c-surface: 21 21 26; /* elevated card */
+  --c-surface-2: 30 31 38; /* nested / raised */
+  --c-line: 42 43 52; /* subtle borders */
+
+  --c-ink: 244 244 248; /* near-white primary text */
+  --c-coffee: 197 198 206; /* secondary */
+  --c-mocha: 142 143 154; /* muted */
+  --c-clay: 96 97 108; /* faint */
+
+  --c-inverse: 244 244 248; /* light button on dark */
+  --c-on-inverse: 11 11 12;
+  --c-night: 17 18 23; /* contrast card stays dark, slightly raised */
+
+  --c-pulse: 255 106 38; /* #FF6A26 — brighter so it pops on black */
+  --c-sun: 255 138 64;
+  --c-sun-soft: 120 70 40;
+  --c-coral: 255 92 80; /* #FF5C50 readable red on dark */
+  --c-leaf: 64 200 122;
+
+  --canvas-glow:
+    radial-gradient(1200px 620px at 88% -12%, rgba(255, 106, 38, 0.14), transparent 60%),
+    radial-gradient(1000px 560px at -8% 2%, rgba(193, 8, 1, 0.1), transparent 58%),
+    radial-gradient(700px 700px at 50% 120%, rgba(255, 106, 38, 0.06), transparent 60%);
+
+  --sh-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 40px rgba(0, 0, 0, 0.55);
+  --sh-soft: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 14px rgba(0, 0, 0, 0.4);
+  --sh-lift: 0 6px 14px rgba(0, 0, 0, 0.45), 0 30px 60px rgba(0, 0, 0, 0.6);
+  --sh-rail: 0 10px 34px rgba(0, 0, 0, 0.6);
+  --ring: 255 106 38;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+      sans-serif;
+    font-feature-settings: "cv05", "cv11", "ss01";
+    font-optical-sizing: auto;
+    color: rgb(var(--c-ink));
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    line-height: 1.6;
+    background-color: rgb(var(--c-canvas));
+    background-image: var(--canvas-glow);
+    background-attachment: fixed;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Outfit Variable", "Inter Variable", ui-sans-serif, sans-serif;
+    color: rgb(var(--c-ink));
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: rgb(var(--c-pulse) / 0.25);
+    color: rgb(var(--c-ink));
+  }
+}
+
+@layer components {
+  /* ── Typography roles ────────────────────────────────────────── */
+  .t-display {
+    font-family: "Outfit Variable", sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.1rem, 1.45rem + 2.5vw, 3rem);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+  }
+  .t-h1 {
+    font-family: "Outfit Variable", sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.6rem, 1.34rem + 1.05vw, 2.05rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .t-h2 {
+    font-family: "Outfit Variable", sans-serif;
+    font-weight: 600;
+    font-size: clamp(1.15rem, 1.06rem + 0.35vw, 1.3rem);
+    line-height: 1.25;
+    letter-spacing: -0.012em;
+  }
+  .t-h3 {
+    font-family: "Outfit Variable", sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.35;
+    letter-spacing: -0.008em;
+  }
+  .t-subhead {
+    font-family: "Inter Variable", sans-serif;
+    font-weight: 500;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: rgb(var(--c-coffee));
+  }
+  .t-body {
+    font-family: "Inter Variable", sans-serif;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    line-height: 1.62;
+  }
+  .t-body-sm {
+    font-family: "Inter Variable", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.55;
+  }
+  .t-label {
+    font-family: "Inter Variable", sans-serif;
+    font-weight: 600;
+    font-size: 0.6875rem;
+    line-height: 1.1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgb(var(--c-mocha));
+  }
+  .t-caption {
+    font-family: "Inter Variable", sans-serif;
+    font-weight: 400;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: rgb(var(--c-mocha));
+  }
+  .t-data {
+    font-family: "Outfit Variable", "Inter Variable", sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .section-title {
+    font-family: "Outfit Variable", sans-serif;
+    font-weight: 600;
+    font-size: clamp(1.05rem, 1rem + 0.25vw, 1.2rem);
+    line-height: 1.25;
+    letter-spacing: -0.012em;
+    color: rgb(var(--c-ink));
+  }
+
+  /* ── Surfaces ────────────────────────────────────────────────── */
+  .card {
+    @apply rounded-card border border-line bg-surface shadow-card;
+  }
+  .card-soft {
+    @apply rounded-xl2 border border-line bg-surface shadow-soft;
+  }
+  .card-hover {
+    @apply transition duration-300 ease-out hover:-translate-y-0.5 hover:border-pulse/30 hover:shadow-lift;
+  }
+  .panel {
+    @apply rounded-xl2 bg-surface2/60;
+  }
+  .card-dark {
+    @apply rounded-card border border-white/5 text-white shadow-card;
+    background:
+      radial-gradient(130% 90% at 50% -12%, rgba(255, 255, 255, 0.08), transparent 60%),
+      rgb(var(--c-night));
+  }
+  /* Frosted glass — used by overlays, the top bar and popovers */
+  .glass-panel {
+    background: rgb(var(--c-surface) / 0.72);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgb(var(--c-line) / 0.8);
+  }
+
+  /* ── Buttons ─────────────────────────────────────────────────── */
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-inverse px-5 py-2.5 text-sm font-semibold text-onInverse shadow-soft transition duration-200 hover:-translate-y-px hover:shadow-card active:translate-y-0;
+  }
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-pulse px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition duration-200 hover:-translate-y-px hover:shadow-glow active:translate-y-0;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-coffee transition hover:border-pulse/30 hover:text-ink;
+  }
+  .chip {
+    @apply rounded-full px-3 py-1 text-xs font-semibold;
+  }
+  /* Segmented control pill (tab groups) */
+  .seg {
+    @apply inline-flex gap-1 rounded-full border border-line bg-surface2/60 p-1;
+  }
+  .seg-item {
+    @apply rounded-full px-4 py-1.5 text-sm font-medium text-mocha transition hover:text-ink;
+  }
+  .seg-item-active {
+    @apply bg-inverse text-onInverse shadow-soft;
+  }
+  /* Inputs */
+  .input {
+    @apply rounded-full border border-line bg-surface2/50 px-4 py-2.5 text-sm text-ink outline-none transition placeholder:text-mocha/70 focus:border-pulse/40 focus:bg-surface;
+  }
+
+  /* Loading skeleton with shimmer */
+  .skeleton {
+    @apply relative overflow-hidden rounded-xl bg-surface2/70;
+  }
+  .skeleton::after {
+    content: "";
+    @apply absolute inset-0;
+    background: linear-gradient(90deg, transparent, rgb(var(--c-line) / 0.9), transparent);
+    transform: translateX(-100%);
+    animation: shimmer 1.6s infinite;
+  }
+
+}
+
+@layer utilities {
+  .stagger > * {
+    animation: fade-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .stagger > *:nth-child(1) {
+    animation-delay: 0.03s;
+  }
+  .stagger > *:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .stagger > *:nth-child(3) {
+    animation-delay: 0.13s;
+  }
+  .stagger > *:nth-child(4) {
+    animation-delay: 0.18s;
+  }
+  .stagger > *:nth-child(5) {
+    animation-delay: 0.23s;
+  }
+  .stagger > *:nth-child(6) {
+    animation-delay: 0.28s;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Text gradient for hero accents */
+  .text-gradient {
+    background: linear-gradient(100deg, rgb(var(--c-pulse)), rgb(var(--c-sun)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Thin theme-aware scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--c-clay) / 0.5) transparent;
+}
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgb(var(--c-clay) / 0.45);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--c-clay) / 0.7);
+  background-clip: content-box;
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid rgb(var(--ring) / 0.6);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
